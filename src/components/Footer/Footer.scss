@@ -1,0 +1,123 @@
+// =====================================================================
+// Footer.scss
+// =====================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background-color: $color-black;
+  color: $color-gray-100;
+  padding-top: $space-7;
+
+  &__container {
+    @include container;
+  }
+
+  &__grid {
+    display: grid;
+    gap: $space-5;
+    padding-bottom: $space-6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    @include respond-to(md) {
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: $space-4;
+    }
+  }
+
+  &__brand {
+    p {
+      font-size: $fs-sm;
+      color: $color-gray-300;
+      line-height: $line-height-loose;
+      margin-top: $space-2;
+      max-width: 38ch;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    font-family: $font-display;
+    font-size: $fs-md;
+    color: $color-white;
+  }
+
+  &__logo-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    color: $color-white;
+    font-size: $fs-xs;
+  }
+
+  &__column {
+    h3 {
+      font-family: $font-body;
+      font-size: $fs-sm;
+      font-weight: $fw-semibold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $color-gray-300;
+      margin-bottom: $space-2;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    a {
+      font-size: $fs-sm;
+      color: $color-gray-100;
+      transition: color $duration-fast $ease-default;
+
+      &:hover {
+        color: $color-accent-light;
+      }
+    }
+  }
+
+  &__contact-list {
+    margin-bottom: $space-3;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: $space-1;
+    flex-wrap: wrap;
+
+    a {
+      font-size: $fs-xs;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: $radius-pill;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-block: $space-3;
+    font-size: $fs-xs;
+    color: $color-gray-300;
+
+    @include respond-to(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+}

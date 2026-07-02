@@ -1,0 +1,66 @@
+// =====================================================================
+// Services.scss
+// =====================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.services {
+  @include section-spacing;
+
+  &__container {
+    @include container;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3;
+
+    @include respond-to(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.service-card {
+  @include card-surface;
+  @include fade-in-up;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: $space-4;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-medium;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: $radius-md;
+    background-color: $color-accent-soft;
+    color: $color-accent;
+    margin-bottom: $space-3;
+  }
+
+  &__title {
+    font-size: $fs-lg;
+    margin-bottom: $space-1;
+  }
+
+  &__description {
+    font-size: $fs-sm;
+    color: $color-gray-500;
+    line-height: $line-height-loose;
+    margin-bottom: $space-3;
+    flex: 1;
+  }
+}

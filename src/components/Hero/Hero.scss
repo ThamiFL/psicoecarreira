@@ -1,0 +1,160 @@
+// =====================================================================
+// Hero.scss
+// =====================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  padding-top: calc(#{$header-height} + #{$space-6});
+  padding-bottom: $space-6;
+  overflow: hidden;
+
+  // Gradiente sutil de fundo — dá profundidade sem usar imagens pesadas
+  background: radial-gradient(circle at 85% 10%, $color-accent-soft 0%, transparent 45%),
+                          linear-gradient(180deg, $color-white 0%, $color-paper 100%);
+
+  @include respond-to(lg) {
+    padding-top: calc(#{$header-height} + #{$space-8});
+    padding-bottom: $space-8;
+  }
+
+  &__inner {
+    @include container;
+    display: grid;
+    gap: $space-6;
+    align-items: center;
+
+    @include respond-to(lg) {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: $space-7;
+    }
+  }
+
+  // ---- Coluna de texto ----
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    max-width: 56ch;
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+  }
+
+  &__title {
+    font-size: $fs-3xl;
+    line-height: $line-height-tight;
+
+    em {
+      font-style: normal;
+      color: $color-accent;
+    }
+
+    @include respond-to(lg) {
+      font-size: $fs-4xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: $fs-md;
+    color: $color-gray-500;
+    line-height: $line-height-loose;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-top: $space-2;
+  }
+
+  // ---- Coluna de mídia ----
+  &__media {
+    position: relative;
+  }
+
+  &__media-frame {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: $shadow-medium;
+    background-color: $color-gray-100; // placeholder enquanto carrega
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__badge {
+    position: absolute;
+    bottom: -1.5rem;
+    left: -1rem;
+    display: flex;
+    flex-direction: column;
+    background-color: $color-white;
+    border-radius: $radius-md;
+    padding: $space-2 $space-3;
+    box-shadow: $shadow-medium;
+
+    strong {
+      font-family: $font-display;
+      font-size: $fs-xl;
+      color: $color-accent;
+      line-height: 1;
+    }
+
+    span {
+      font-size: $fs-xs;
+      color: $color-gray-500;
+      margin-top: 0.2rem;
+    }
+
+    @include respond-to(md) {
+      left: -2rem;
+      padding: $space-3 $space-4;
+    }
+  }
+
+  // ---- Indicador de scroll ----
+  &__scroll-hint {
+    display: none;
+
+    @include respond-to(lg) {
+      display: flex;
+      justify-content: center;
+      position: absolute;
+      bottom: $space-3;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 42px;
+      border: 1.5px solid $color-gray-300;
+      border-radius: $radius-pill;
+      padding-top: 8px;
+    }
+
+    span {
+      width: 4px;
+      height: 8px;
+      border-radius: $radius-pill;
+      background-color: $color-accent;
+      animation: hero-scroll-bounce 1.8s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes hero-scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(10px); opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-hint span {
+    animation: none;
+  }
+}

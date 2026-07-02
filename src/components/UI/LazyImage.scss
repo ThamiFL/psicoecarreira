@@ -1,0 +1,19 @@
+// =====================================================================
+// LazyImage.scss
+// =====================================================================
+
+@use '../../styles/variables' as *;
+
+.lazy-image {
+  opacity: 0;
+  transition: opacity $duration-slow $ease-default;
+
+  &.is-loaded {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transition: none;
+  }
+}

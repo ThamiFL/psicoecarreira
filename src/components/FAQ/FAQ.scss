@@ -1,0 +1,68 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.faq {
+  @include section-spacing;
+
+  &__container {
+    @include container($container-narrow);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.faq-item {
+  border-bottom: 1px solid $color-line;
+
+  h3 {
+    font-family: $font-body; 
+    font-size: inherit;      
+    font-weight: inherit;    
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    width: 100%;
+    padding-block: $space-3;
+    text-align: left;
+    font-family: $font-display;
+    font-size: $fs-md;
+    color: $color-black;
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    color: $color-accent;
+    transition: transform $duration-base $ease-default;
+  }
+
+  &.is-open &__chevron {
+    transform: rotate(180deg);
+  }
+
+
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows $duration-base $ease-default;
+  }
+
+  &.is-open &__panel {
+    grid-template-rows: 1fr;
+  }
+
+  &__answer {
+    overflow: hidden;
+    font-size: $fs-sm;
+    color: $color-gray-500;
+    line-height: $line-height-loose;
+    padding-bottom: $space-3;
+    max-width: 65ch;
+  }
+}

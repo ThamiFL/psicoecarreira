@@ -1,0 +1,188 @@
+// =====================================================================
+// Header.scss
+// =====================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  background-color: rgba(250, 249, 246, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: height $duration-base $ease-default,
+                          background-color $duration-base $ease-default,
+                          box-shadow $duration-base $ease-default;
+
+  // Estado "rolado": header mais compacto, fundo opaco e sombra sutil
+  // — reforça hierarquia sem chamar atenção demais (estética premium).
+  &--scrolled {
+    height: $header-height-scrolled;
+    background-color: rgba(250, 249, 246, 0.94);
+    box-shadow: $shadow-soft;
+  }
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  // ---- Logo ----
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+  }
+
+  &__logo-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: $color-accent;
+    color: $color-white;
+    font-family: $font-display;
+    font-size: $fs-xs;
+    letter-spacing: 0.02em;
+  }
+
+  &__logo-text {
+    font-family: $font-display;
+    font-size: $fs-md;
+    color: $color-black;
+
+    em {
+      font-style: normal;
+      color: $color-accent;
+    }
+
+    @media (max-width: #{$bp-sm - 1px}) {
+      display: none; // em telas muito pequenas, mantemos só o monograma
+    }
+  }
+
+  // ---- Navegação desktop ----
+  &__nav {
+    display: none;
+
+    @include respond-to(lg) {
+      display: block;
+    }
+
+    ul {
+      display: flex;
+      gap: $space-4;
+    }
+
+    a {
+      position: relative;
+      font-size: $fs-sm;
+      font-weight: $fw-medium;
+      color: $color-gray-700;
+      padding-block: 0.4rem;
+      transition: color $duration-fast $ease-default;
+
+      // Sublinhado animado discreto no hover — reforça o tom "premium"
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1.5px;
+        background-color: $color-accent;
+        transition: width $duration-base $ease-default;
+      }
+
+      &:hover {
+        color: $color-black;
+
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  // ---- Ações (CTA + hambúrguer) ----
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__cta {
+    display: none;
+
+    @include respond-to(md) {
+      display: inline-flex;
+    }
+  }
+
+  &__menu-toggle {
+    display: grid;
+    place-items: center;
+    color: $color-black;
+
+    @include respond-to(lg) {
+      display: none;
+    }
+  }
+
+  // ---- Navegação mobile (painel deslizante) ----
+  &__mobile-nav {
+    position: fixed;
+    inset: $header-height-scrolled 0 0 0;
+    background-color: $color-white;
+    padding: $space-4 $space-3;
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity $duration-base $ease-default,
+                          transform $duration-base $ease-default,
+                          visibility 0s linear $duration-base;
+    overflow-y: auto;
+
+    @include respond-to(lg) {
+      display: none;
+    }
+
+    &.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      visibility: visible;
+      transition: opacity $duration-base $ease-default,
+                              transform $duration-base $ease-default,
+                              visibility 0s linear 0s;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: $space-1;
+      margin-bottom: $space-4;
+    }
+
+    a {
+      display: block;
+      font-family: $font-display;
+      font-size: $fs-xl;
+      color: $color-black;
+      padding-block: $space-1;
+      border-bottom: 1px solid $color-line;
+    }
+  }
+}

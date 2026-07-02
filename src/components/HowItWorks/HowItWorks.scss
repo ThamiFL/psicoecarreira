@@ -1,0 +1,105 @@
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.how-it-works {
+  @include section-spacing;
+
+  &__container {
+    @include container;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+
+    @include respond-to(lg) {
+      flex-direction: row;
+      gap: $space-3;
+    }
+  }
+
+  &__step {
+    display: flex;
+    gap: $space-3;
+
+    @include respond-to(lg) {
+      flex: 1;
+      flex-direction: column;
+      gap: $space-3;
+    }
+  }
+
+  &__marker {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: $color-accent;
+      color: $color-white;
+      font-family: $font-display;
+      font-size: $fs-base;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+  }
+
+  // "Trilho" que conecta um marcador ao próximo, simbolizando a
+  // continuidade do processo — o "signature element" desta seção.
+  &__connector {
+    width: 2px;
+    flex: 1;
+    margin-top: 4px;
+    background: repeating-linear-gradient(
+      to bottom,
+      $color-gray-300 0,
+      $color-gray-300 4px,
+      transparent 4px,
+      transparent 9px
+    );
+
+    @include respond-to(lg) {
+      position: absolute;
+      top: 24px;
+      left: 48px;
+      width: calc(100% - 24px);
+      height: 2px;
+      margin-top: 0;
+      background: repeating-linear-gradient(
+        to right,
+        $color-gray-300 0,
+        $color-gray-300 4px,
+        transparent 4px,
+        transparent 9px
+      );
+    }
+  }
+
+  &__content {
+    padding-top: 0.4rem;
+
+    h3 {
+      font-size: $fs-lg;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      font-size: $fs-sm;
+      color: $color-gray-500;
+      line-height: $line-height-loose;
+    }
+
+    @include respond-to(lg) {
+      padding-top: $space-2;
+    }
+  }
+}

@@ -1,0 +1,67 @@
+// =====================================================================
+// BlogPostPage.scss
+// =====================================================================
+
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.blog-post {
+  padding-top: calc(#{$header-height} + #{$space-5});
+  padding-bottom: $space-7;
+
+  &__container {
+    @include container($container-narrow);
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: $fs-sm;
+    color: $color-gray-500;
+    margin-bottom: $space-4;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__back-icon {
+    transform: rotate(180deg);
+  }
+
+  &__meta {
+    display: flex;
+    gap: 0.4rem;
+    font-size: $fs-xs;
+    color: $color-gray-300;
+    text-transform: capitalize;
+    margin-bottom: $space-2;
+  }
+
+  &__header h1 {
+    margin-bottom: $space-4;
+  }
+
+  &__cover {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin-bottom: $space-5;
+    box-shadow: $shadow-medium;
+    background-color: $color-gray-100;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__content p {
+    font-size: $fs-md;
+    line-height: $line-height-loose;
+    color: $color-gray-700;
+    max-width: none;
+  }
+}

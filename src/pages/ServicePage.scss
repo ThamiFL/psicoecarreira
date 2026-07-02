@@ -1,0 +1,53 @@
+// =====================================================================
+// ServicePage.scss
+// =====================================================================
+
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.service-page {
+  padding-top: calc(#{$header-height} + #{$space-6});
+  padding-bottom: $space-8;
+  text-align: center;
+
+  &__container {
+    @include container($container-narrow);
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: $fs-sm;
+    color: $color-gray-500;
+    margin-bottom: $space-4;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__back-icon {
+    transform: rotate(180deg);
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-inline: auto;
+    border-radius: 50%;
+    background-color: $color-accent-soft;
+    color: $color-accent;
+    margin-bottom: $space-3;
+  }
+
+  &__description {
+    font-size: $fs-md;
+    color: $color-gray-500;
+    line-height: $line-height-loose;
+    margin-inline: auto;
+    margin-bottom: $space-5;
+  }
+}

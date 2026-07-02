@@ -1,0 +1,53 @@
+// =====================================================================
+// CTA.scss
+// =====================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.cta {
+  @include section-spacing;
+
+  &__container {
+    @include container($container-narrow);
+    text-align: center;
+    background: linear-gradient(135deg, $color-accent 0%, $color-accent-dark 100%);
+    border-radius: $radius-lg;
+    padding: $space-6 $space-4;
+    box-shadow: $shadow-accent;
+
+    @include respond-to(lg) {
+      padding: $space-7 $space-6;
+    }
+  }
+
+  &__title {
+    color: $color-white;
+    font-size: $fs-2xl;
+    margin-bottom: $space-2;
+
+    @include respond-to(lg) {
+      font-size: $fs-3xl;
+    }
+  }
+
+  &__subtitle {
+    color: rgba(250, 249, 246, 0.85);
+    font-size: $fs-md;
+    line-height: $line-height-loose;
+    margin-inline: auto;
+    margin-bottom: $space-4;
+  }
+
+  // O botão primário sobre fundo já colorido fica invertido (branco
+  // sobre verde) para manter contraste suficiente (acessibilidade).
+  &__button.btn--primary {
+    background-color: $color-white;
+    color: $color-accent-dark;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+
+    &:hover {
+      background-color: $color-paper;
+    }
+  }
+}

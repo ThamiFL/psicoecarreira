@@ -1,0 +1,160 @@
+// =====================================================================
+// Contact.scss
+// -----------------------------------------------------------------------
+// Estilos da seção de contato (informações + mapa) e do formulário.
+// =====================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact {
+  @include section-spacing;
+
+  &__container {
+    @include container;
+  }
+
+  &__grid {
+    display: grid;
+    gap: $space-5;
+
+    @include respond-to(lg) {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: $space-7;
+    }
+  }
+
+  // ---- Coluna de informações ----
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    margin-bottom: $space-3;
+
+    a,
+    span.contact__address {
+      display: flex;
+      align-items: center;
+      gap: $space-2;
+      font-size: $fs-md;
+      color: $color-gray-700;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      color: $color-accent;
+    }
+
+    a:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__address {
+    align-items: flex-start !important;
+
+    .icon {
+      margin-top: 0.2rem;
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: $space-2;
+    margin-bottom: $space-4;
+
+    a {
+      font-size: $fs-sm;
+      font-weight: $fw-medium;
+      color: $color-gray-500;
+      padding: 0.5rem 1rem;
+      border: 1px solid $color-line;
+      border-radius: $radius-pill;
+      transition: border-color $duration-fast $ease-default, color $duration-fast $ease-default;
+
+      &:hover {
+        border-color: $color-accent;
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__map {
+    border-radius: $radius-md;
+    overflow: hidden;
+    box-shadow: $shadow-soft;
+    aspect-ratio: 4 / 3;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
+// Formulário de contato
+// ---------------------------------------------------------------------
+.contact-form {
+  @include card-surface;
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &__row {
+    display: grid;
+    gap: $space-3;
+
+    @include respond-to(sm) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    label {
+      font-size: $fs-sm;
+      font-weight: $fw-medium;
+      color: $color-gray-700;
+    }
+
+    input,
+    textarea {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid $color-line;
+      border-radius: $radius-sm;
+      background-color: $color-white;
+      transition: border-color $duration-fast $ease-default;
+      resize: vertical;
+
+      &:focus {
+        border-color: $color-accent;
+        outline: none;
+      }
+
+      &[aria-invalid='true'] {
+        border-color: $color-error;
+      }
+    }
+  }
+
+  &__error {
+    font-size: $fs-xs;
+    color: $color-error;
+  }
+
+  &__success {
+    font-size: $fs-sm;
+    color: $color-success;
+    font-weight: $fw-medium;
+  }
+
+  &__status:empty {
+    display: none;
+  }
+}

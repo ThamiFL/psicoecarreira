@@ -1,0 +1,45 @@
+// =====================================================================
+// SectionHeading.scss
+// =====================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-6;
+
+  &--center {
+    align-items: center;
+    text-align: center;
+    max-width: $container-narrow;
+    margin-inline: auto;
+  }
+
+  &--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+  }
+
+  &__title {
+    margin: 0;
+
+    strong, em {
+      font-style: normal;
+      color: $color-accent;
+    }
+  }
+
+  &__subtitle {
+    color: $color-gray-500;
+    font-size: $fs-md;
+    line-height: $line-height-loose;
+    max-width: 56ch;
+  }
+}

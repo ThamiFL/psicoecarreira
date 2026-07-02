@@ -1,0 +1,30 @@
+// =====================================================================
+// _utilities.scss
+// -----------------------------------------------------------------------
+// Classes utilitárias pequenas e reutilizáveis, usadas diretamente no
+// JSX para evitar SCSS repetitivo em casos simples (ex: alinhamento,
+// cor de destaque em uma palavra do título).
+// =====================================================================
+
+@use 'variables' as *;
+
+.text-accent   { color: $color-accent; }
+.text-warm     { color: $color-warm; }
+.text-gray     { color: $color-gray-500; }
+
+.text-center   { text-align: center; }
+
+.u-mt-1 { margin-top: $space-1; }
+.u-mt-2 { margin-top: $space-2; }
+.u-mt-3 { margin-top: $space-3; }
+.u-mt-4 { margin-top: $space-4; }
+
+.u-mb-1 { margin-bottom: $space-1; }
+.u-mb-2 { margin-bottom: $space-2; }
+.u-mb-3 { margin-bottom: $space-3; }
+.u-mb-4 { margin-bottom: $space-4; }
+
+// Quebra de linha decorativa entre seções com fundo alternado
+.section--alt {
+  background-color: $color-paper;
+}

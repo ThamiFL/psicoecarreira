@@ -1,0 +1,148 @@
+// =====================================================================
+// _base.scss
+// -----------------------------------------------------------------------
+// Reset leve + estilos globais de base (tipografia, elementos HTML
+// padrão). Aplica-se ao documento inteiro, então deve ser mantido o
+// mais enxuto possível — estilos específicos pertencem aos componentes.
+// =====================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------------------------------------------------------------------
+// Reset básico
+// ---------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: $font-body;
+  font-size: $fs-base;
+  line-height: $line-height-base;
+  color: $color-gray-700;
+  background-color: $color-white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+// ---------------------------------------------------------------------
+// Tipografia de títulos
+// ---------------------------------------------------------------------
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: $fw-regular;
+  line-height: $line-height-tight;
+  color: $color-black;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: $fs-3xl; }
+h2 { font-size: $fs-2xl; }
+h3 { font-size: $fs-xl; }
+h4 { font-size: $fs-lg; }
+
+@include respond-to(lg) {
+  h1 { font-size: $fs-4xl; }
+  h2 { font-size: $fs-3xl; }
+}
+
+p {
+  max-width: 65ch;
+}
+
+// ---------------------------------------------------------------------
+// Foco acessível global (navegação via teclado)
+// ---------------------------------------------------------------------
+a, button, input, textarea, select, [tabindex] {
+  @include focus-ring;
+}
+
+// ---------------------------------------------------------------------
+// Seleção de texto com a cor de marca
+// ---------------------------------------------------------------------
+::selection {
+  background-color: $color-accent-soft;
+  color: $color-accent-dark;
+}
+
+// ---------------------------------------------------------------------
+// Classe utilitária usada pelo hook useScrollReveal para animar
+// elementos conforme entram na viewport.
+// ---------------------------------------------------------------------
+.reveal {
+  @include fade-in-up;
+}
+
+// ---------------------------------------------------------------------
+// Wrapper genérico de página — garante que o footer fique colado na
+// base mesmo em páginas com pouco conteúdo (sticky footer pattern).
+// ---------------------------------------------------------------------
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}

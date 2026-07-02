@@ -1,0 +1,18 @@
+// =====================================================================
+// main.scss
+// -----------------------------------------------------------------------
+// Ponto de entrada global de estilos. Importa, nesta ordem:
+// 1) variáveis e mixins (não geram CSS sozinhos, só disponibilizam
+//    tokens para os outros arquivos);
+// 2) reset/base (estilos globais de HTML puro);
+// 3) utilitários (classes pequenas reutilizáveis).
+// Cada componente React importa seu próprio arquivo .scss específico
+// (co-localizado na mesma pasta), seguindo a convenção de CSS Modules
+// de fato, mas aqui usamos SCSS "puro" com nomes de classes em BEM
+// para manter o exemplo simples e 100% legível/comentado.
+// =====================================================================
+
+@use './variables';
+@use './mixins';
+@use './base';
+@use './utilities';

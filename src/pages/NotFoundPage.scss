@@ -1,0 +1,37 @@
+// =====================================================================
+// NotFoundPage.scss
+// =====================================================================
+
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.not-found {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding-top: $header-height;
+
+  &__container {
+    @include container($container-narrow);
+    text-align: center;
+  }
+
+  &__code {
+    display: block;
+    font-family: $font-display;
+    font-size: 5rem;
+    color: $color-accent;
+    line-height: 1;
+    margin-bottom: $space-2;
+  }
+
+  h1 {
+    margin-bottom: $space-2;
+  }
+
+  p {
+    color: $color-gray-500;
+    margin-inline: auto;
+    margin-bottom: $space-4;
+  }
+}

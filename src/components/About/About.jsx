@@ -1,4 +1,4 @@
-import { profile, stats } from '../../data/siteContent';
+import { profile } from '../../data/siteContent';
 import LazyImage from '../UI/LazyImage';
 import SectionHeading from '../UI/SectionHeading';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
